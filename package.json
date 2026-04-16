@@ -1,1 +1,16 @@
-
+{
+  "name": "smart-joke",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reusable joke skill with a Vercel API and skills.sh-compatible packaging.",
+  "scripts": {
+    "build": "tsc --noEmit",
+    "check:skill": "python3 /Users/reactnative/.codex/skills/.system/skill-creator/scripts/quick_validate.py ."
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

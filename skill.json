@@ -1,1 +1,94 @@
-
+{
+  "name": "smart-joke",
+  "description": "Get curated jokes with filtering for type, safety, count, and response format.",
+  "version": "1.0.0",
+  "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "type": {
+        "type": "string",
+        "description": "Optional joke category such as programming, general, or knock-knock."
+      },
+      "safe": {
+        "type": "boolean",
+        "default": true,
+        "description": "When true, filters out jokes containing blocked unsafe terms."
+      },
+      "count": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 10,
+        "default": 1,
+        "description": "Number of jokes to return."
+      },
+      "format": {
+        "type": "string",
+        "enum": ["short", "full"],
+        "default": "full",
+        "description": "Whether to emphasize the punchline only or the full setup plus punchline."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "jokes": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "number"
+            },
+            "type": {
+              "type": "string"
+            },
+            "setup": {
+              "type": "string"
+            },
+            "punchline": {
+              "type": "string"
+            },
+            "text": {
+              "type": "string"
+            }
+          },
+          "required": ["type", "setup", "punchline", "text"]
+        }
+      },
+      "meta": {
+        "type": "object",
+        "properties": {
+          "requestedCount": {
+            "type": "integer"
+          },
+          "returnedCount": {
+            "type": "integer"
+          },
+          "safe": {
+            "type": "boolean"
+          },
+          "format": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "fallbackApplied": {
+            "type": "boolean"
+          }
+        },
+        "required": ["requestedCount", "returnedCount", "safe", "format", "source", "fallbackApplied"]
+      }
+    },
+    "required": ["jokes", "meta"]
+  },
+  "endpoint": {
+    "url": "https://YOUR-DEPLOYMENT.vercel.app/api/joke",
+    "method": "POST"
+  }
+}

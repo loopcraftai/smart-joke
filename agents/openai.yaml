@@ -1,0 +1,5 @@
+interface:
+  display_name: "Smart Joke"
+  short_description: "Fetch filtered jokes from an API"
+  brand_color: "#F97316"
+  default_prompt: "Use $smart-joke to fetch a safe programming joke."
